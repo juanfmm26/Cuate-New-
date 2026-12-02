@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Cuate — ventas y resultados</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌮</text></svg>">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="tabs.css">
+</head>
+<body>
+  <div id="login" class="login">
+    <form>
+      <h1>Cuate</h1>
+      <p>Escribe la contraseña para ver las ventas y el análisis del mes.</p>
+      <input id="pw" type="password" autocomplete="current-password" placeholder="Contraseña" required>
+      <label><input id="recordar" type="checkbox" checked> Recordar en este dispositivo</label>
+      <button id="entrar" type="submit">Entrar</button>
+      <div id="err" class="err"></div>
+    </form>
+  </div>
+  <div id="app" hidden>
+    <div class="topbar">
+      <span>Datos hasta el <b id="upd"></b></span>
+      <button id="salir" type="button">Salir</button>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Secciones">
+      <button type="button" role="tab" id="tab-ventas" aria-controls="dash-root" aria-selected="true">Ventas 2026</button>
+      <button type="button" role="tab" id="tab-mes" aria-controls="mes-root" aria-selected="false">Análisis de noviembre</button>
+    </nav>
+    <div id="dash-root" role="tabpanel" aria-labelledby="tab-ventas"></div>
+    <div id="mes-root" role="tabpanel" aria-labelledby="tab-mes" hidden></div>
+  </div>
+  <script src="d3.min.js"></script>
+  <script src="dash-shim.js"></script>
+  <script src="app.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

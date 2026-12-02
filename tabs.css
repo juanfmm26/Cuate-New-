@@ -1,0 +1,12 @@
+/* Pestañas: Ventas 2026 / Análisis del mes */
+.tabs { display: flex; gap: 4px; padding: 10px clamp(12px, 3vw, 32px) 0; border-bottom: 1px solid var(--color-border-line); background: var(--color-bg); overflow-x: auto; }
+.tabs button { font: inherit; font-size: 14px; color: var(--color-fg-muted); background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 12px 10px; cursor: pointer; white-space: nowrap; transition: color .2s ease, border-color .2s ease; }
+.tabs button:hover { color: var(--color-fg); }
+.tabs button[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--color-fg); font-weight: 600; }
+.tabs button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: -2px; border-radius: 4px; }
+#mes-root { padding: clamp(12px, 3vw, 32px) clamp(12px, 3vw, 32px) 48px; }
+#mes-root .rn { margin: 0 auto; }
+@media (prefers-reduced-motion: no-preference) {
+  #dash-root:not([hidden]), #mes-root:not([hidden]) { animation: tab-in .35s cubic-bezier(.22,1,.36,1); }
+  @keyframes tab-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}

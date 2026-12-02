@@ -1,0 +1,460 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.rn { font-family: var(--font-anthropic-sans); color: var(--color-fg); max-width: 1120px; }
+.rn h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(26px, 3.4vw, 34px); letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 var(--cds-gap-sm); text-wrap: balance; }
+.rn h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-xl) 0 var(--cds-gap-xs); text-wrap: balance; }
+.rn .rn-lead { font-size: 16px; line-height: 1.55; max-width: 70ch; margin: 0 0 var(--cds-gap-lg); text-wrap: pretty; }
+.rn .rn-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); max-width: 72ch; margin: 0 0 var(--cds-gap-md); line-height: 1.5; text-wrap: pretty; }
+.rn .rn-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--cds-gap-sm); }
+.rn .rn-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); min-width: 0; }
+.rn .rn-tile .rn-k { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.rn .rn-tile .rn-v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 28px; line-height: 1.2; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+.rn .rn-tile .rn-n { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.4; }
+.rn .rn-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.rn .rn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: var(--cds-gap-md); }
+.rn table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
+.rn th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); }
+.rn td { padding: 7px 8px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.rn tr:last-child td { border-bottom: 0; }
+.rn .num { text-align: right; white-space: nowrap; }
+.rn tr.rn-total td { font-weight: var(--cds-font-weight-medium); }
+.rn tr.rn-sub td:first-child { padding-left: 22px; color: var(--color-fg-muted); }
+.rn .rn-tw { overflow-x: auto; }
+.rn .rn-chart { position: relative; min-height: 260px; }
+.rn .rn-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: 6px; padding: 6px 9px; font-size: var(--cds-font-size-caption); line-height: 1.45; white-space: nowrap; z-index: 2; }
+.rn .rn-chart text { fill: var(--cds-text-secondary); font-size: 11px; }
+.rn .rn-good { color: var(--color-ok); }
+.rn .rn-bad { color: var(--color-bad); }
+.rn .rn-warn { color: var(--color-warn); }
+.rn ul.rn-list { margin: 0; padding-left: 1.1em; line-height: 1.55; max-width: 76ch; }
+.rn ul.rn-list li { margin: 0 0 var(--cds-gap-sm); }
+.rn details { margin-top: var(--cds-gap-xl); border-top: 1px solid var(--color-border-line); padding-top: var(--cds-gap-md); }
+.rn details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.rn #glosario { margin-top: var(--cds-gap-lg); }
+.rn dl.rn-gl { display: grid; grid-template-columns: minmax(9rem, max-content) 1fr; gap: 6px 16px; margin: var(--cds-gap-md) 0 0; max-width: 90ch; line-height: 1.5; }
+.rn dl.rn-gl dt { font-weight: var(--cds-font-weight-medium); }
+.rn dl.rn-gl dd { margin: 0; color: var(--color-fg-muted); }
+@media (max-width: 560px) { .rn dl.rn-gl { grid-template-columns: 1fr; gap: 2px; } .rn dl.rn-gl dd { margin-bottom: 8px; } }
+.rn details p, .rn details li { color: var(--color-fg-muted); line-height: 1.55; max-width: 76ch; }
+@media (prefers-reduced-motion: no-preference) {
+  .rn .rn-bar { transition: opacity var(--cds-dur-slow) var(--cds-ease-out); }
+}
+</style>
+
+<div class="rn" lang="es" data-read>
+  <h1 id="titulo">Cuate — rentabilidad de noviembre 2026</h1>
+  <p class="rn-lead" id="resumen">Noviembre cerró con <b data-draw="venta" data-source="kpi" data-field="venta" data-row="0">—</b> de venta real y un resultado operativo de <b data-draw="resultado" data-source="kpi" data-field="resultado" data-row="0">—</b>, el <b data-draw="margen" data-source="kpi" data-field="margen" data-row="0">—</b> de la venta. Después de pagar también equipos, el abono a Confiaca y el préstamo a Ángel, quedaron <b data-draw="neto" data-source="kpi" data-field="neto" data-row="0">—</b>. Todavía faltan comisiones de las apps y del banco, impuestos y retiros de los dueños.</p>
+
+  <div class="rn-tiles" id="indicadores">
+    <div class="rn-tile"><div class="rn-k">Venta real · noviembre</div><div class="rn-v" data-draw="t_venta" data-source="kpi" data-field="venta" data-row="0">—</div><div class="rn-n"><span data-draw="t_cambio" data-source="kpi" data-field="cambio_venta" data-row="0">—</span> vs octubre</div></div>
+    <div class="rn-tile"><div class="rn-k">Resultado operativo · noviembre</div><div class="rn-v" data-draw="t_res" data-source="kpi" data-field="resultado" data-row="0">—</div><div class="rn-n"><span data-draw="t_margen" data-source="kpi" data-field="margen" data-row="0">—</span> de la venta</div></div>
+    <div class="rn-tile"><div class="rn-k">Quedó después de todos los pagos</div><div class="rn-v" data-draw="t_neto" data-source="kpi" data-field="neto" data-row="0">—</div><div class="rn-n"><span data-draw="t_netopct" data-source="kpi" data-field="neto_pct" data-row="0">—</span> de la venta · incluye equipos, abonos y préstamo</div></div>
+    <div class="rn-tile"><div class="rn-k">Costo de ventas</div><div class="rn-v" data-draw="t_cogs" data-source="kpi" data-field="cogs_pct" data-row="0">—</div><div class="rn-n">ingredientes, bebidas y empaques ÷ venta</div></div>
+    <div class="rn-tile"><div class="rn-k">Costo primo</div><div class="rn-v" data-draw="t_prime" data-source="kpi" data-field="prime_pct" data-row="0">—</div><div class="rn-n">costo de ventas + nómina ÷ venta</div></div>
+    <div class="rn-tile"><div class="rn-k">Punto de equilibrio</div><div class="rn-v" data-draw="t_eq" data-source="kpi" data-field="equilibrio" data-row="0">—</div><div class="rn-n">al mes · <span data-draw="t_eqdia" data-source="kpi" data-field="equilibrio_dia" data-row="0">—</span> por día</div></div>
+    <div class="rn-tile"><div class="rn-k">Deudas pendientes</div><div class="rn-v" data-draw="t_deuda" data-source="kpi" data-field="deudas" data-row="0">—</div><div class="rn-n"><span data-draw="t_deudameses" data-source="kpi" data-field="deuda_meses" data-row="0">—</span> meses de resultado operativo</div></div>
+  </div>
+
+  <details id="glosario" open>
+    <summary>Qué significa cada término</summary>
+    <dl class="rn-gl">
+      <dt>Venta real</dt><dd>Lo que se vendió llevado a dólares, descontando lo que se pierde por la brecha cambiaria.</dd>
+      <dt>Tasa BCV</dt><dd>El tipo de cambio oficial del Banco Central de Venezuela, usado para pasar bolívares a dólares.</dd>
+      <dt>Brecha cambiaria (factor 0,85)</dt><dd>Diferencia entre el dólar BCV y el dólar que realmente se consigue. Por cada dólar BCV cobrado en bolívares se recuperan unos 0,85.</dd>
+      <dt>Costo de ventas</dt><dd>Lo que cuesta lo que se vende: ingredientes, bebidas y empaques.</dd>
+      <dt>Margen bruto</dt><dd>Lo que queda de la venta después de pagar el costo de ventas.</dd>
+      <dt>Nómina</dt><dd>Sueldos y beneficios del personal: pagos semanales, cenas del personal, uniformes.</dd>
+      <dt>Gastos operativos</dt><dd>Todo lo que cuesta mantener el restaurante abierto: nómina, alquiler, servicios, mantenimiento, transporte, contabilidad, limpieza y publicidad.</dd>
+      <dt>Resultado operativo</dt><dd>Lo que queda de la venta después de pagar el costo de ventas y los gastos operativos. Todavía no resta impuestos, comisiones de apps y bancos, deudas viejas, equipos ni lo que retira el dueño.</dd>
+      <dt>Quedó después de todos los pagos</dt><dd>El resultado operativo menos los pagos que no son gasto del mes: equipos, abonos a deudas y préstamos. Es lo más cercano a lo que sobró en caja.</dd>
+      <dt>Margen (o margen operativo)</dt><dd>El resultado operativo como porcentaje de la venta: de cada 100 dólares vendidos, cuántos quedan.</dd>
+      <dt>Costo primo</dt><dd>Costo de ventas más nómina, como porcentaje de la venta. Son los dos costos más grandes y más controlables; en restaurantes lo sano es estar por debajo de 60–65%.</dd>
+      <dt>Punto de equilibrio</dt><dd>La venta mínima para no perder ni ganar: con menos se pierde dinero, con más se gana.</dd>
+      <dt>Ticket</dt><dd>Lo que gasta en promedio cada pedido: venta real ÷ número de pedidos.</dd>
+    </dl>
+  </details>
+
+  <h2 id="estado">Estado de resultados de noviembre</h2>
+  <p class="rn-sub">Gastos convertidos a dólares con la tasa BCV y el factor de brecha de 0,85 del archivo de gastos, para compararlos con la venta real, que también descuenta la brecha. Incluye la nómina del 7 de noviembre, supuesta igual a la del 14. Al final se restan también los equipos, el abono a Confiaca y el préstamo a Ángel, para ver lo que quedó después de todos los pagos.</p>
+  <div class="rn-card rn-tw">
+    <table data-source="pyg" data-row-key="rubro" id="tabla-pyg">
+      <thead><tr><th data-field="rubro">Rubro</th><th class="num" data-field="monto">Dólares</th><th class="num" data-field="pct">% de la venta</th></tr></thead>
+      <tbody data-draw="pyg"></tbody>
+    </table>
+  </div>
+
+  <div class="rn-grid" style="margin-top: var(--cds-gap-md)">
+    <div class="rn-card" id="costos">
+      <h2 style="margin-top:0">En qué se fue el dinero</h2>
+      <p class="rn-sub">Gasto operativo de noviembre por categoría, en dólares.</p>
+      <div class="rn-chart" data-draw="costos" data-source="costos_cat"></div>
+    </div>
+    <div class="rn-card" id="escenarios">
+      <h2 style="margin-top:0">Qué tan firme es el margen</h2>
+      <p class="rn-sub">El mismo mes medido de dos formas. Todavía no incluye las comisiones de las apps ni las bancarias.</p>
+      <div class="rn-tw">
+        <table data-source="escenarios" data-row-key="escenario">
+          <thead><tr><th data-field="escenario">Escenario</th><th class="num" data-field="resultado">Resultado</th><th class="num" data-field="margen">Margen</th></tr></thead>
+          <tbody data-draw="escenarios"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="ventas">Venta real por mes, 2026</h2>
+  <p class="rn-sub">Pasa el cursor o toca una barra para ver pedidos y ticket.</p>
+  <div class="rn-card"><div class="rn-chart" data-draw="ventas" data-source="mensual"></div></div>
+
+  <div class="rn-grid" style="margin-top: var(--cds-gap-md)">
+    <div class="rn-card" id="canales">
+      <h2 style="margin-top:0">Canales en noviembre</h2>
+      <div class="rn-tw">
+        <table data-source="canales_nov" data-row-key="canal">
+          <thead><tr><th data-field="canal">Canal</th><th class="num" data-field="pedidos">Pedidos</th><th class="num" data-field="venta_real">Venta real</th><th class="num" data-field="ticket_real">Ticket</th><th class="num" data-field="pct">% venta</th></tr></thead>
+          <tbody data-draw="canales"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="rn-card" id="deudas">
+      <h2 style="margin-top:0">Deudas pendientes</h2>
+      <div class="rn-tw">
+        <table data-source="deudas" data-row-key="acreedor">
+          <thead><tr><th data-field="acreedor">Acreedor</th><th class="num" data-field="saldo_usd">Saldo</th><th data-field="nota">Nota</th></tr></thead>
+          <tbody data-draw="deudas"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="rn-card" id="fuera" style="margin-top: var(--cds-gap-md)">
+    <h2 style="margin-top:0">Salidas de caja que no son gasto del mes</h2>
+    <div class="rn-tw">
+      <table data-source="fuera" data-row-key="concepto">
+        <thead><tr><th data-field="concepto">Concepto</th><th data-field="tipo">Tipo</th><th class="num" data-field="monto">Dólares</th></tr></thead>
+        <tbody data-draw="fuera"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2 id="hallazgos">Lo que dicen los números</h2>
+  <ul class="rn-list">
+    <li><b>El negocio gana dinero en la operación.</b> Con un costo primo de <span data-draw="h_prime" data-source="kpi" data-field="prime_pct" data-row="0">—</span>, queda margen para alquiler y gastos fijos. Lo habitual en restaurantes es mantenerlo por debajo de 60–65%.</li>
+    <li><b>El costo de ventas es el número a vigilar.</b> Ingredientes, bebidas y empaques fueron <span data-draw="h_cogs" data-source="kpi" data-field="cogs_pct" data-row="0">—</span> de la venta. Solo los ingredientes (incluidas compras mixtas) fueron <span data-draw="h_food" data-source="kpi" data-field="food_pct" data-row="0">—</span>, en el borde alto del rango típico de 28–35%. Costear los platos principales diría cuáles empujan este número.</li>
+    <li><b>La venta subió, pero los pedidos siguen bajos.</b> Noviembre tuvo <span data-draw="h_ped" data-source="kpi" data-field="pedidos" data-row="0">—</span> pedidos y un ticket de <span data-draw="h_ticket" data-source="kpi" data-field="ticket" data-row="0">—</span>, el más alto del año. Frente a noviembre de 2025 hay <span data-draw="h_yoy" data-source="kpi" data-field="pedidos_yoy" data-row="0">—</span> pedidos.</li>
+    <li><b>Hay mucho espacio sobre el punto de equilibrio.</b> Hace falta vender unos <span data-draw="h_eqdia" data-source="kpi" data-field="equilibrio_dia" data-row="0">—</span> por día para cubrir costos; noviembre promedió <span data-draw="h_dia" data-source="kpi" data-field="venta_dia" data-row="0">—</span>.</li>
+    <li><b>Las deudas se pueden pagar con la operación.</b> Suman <span data-draw="h_deuda" data-source="kpi" data-field="deudas" data-row="0">—</span>, menos de un mes de resultado operativo. SENIAT y SIGAT son la mayor parte y podrían tener descuento; el saldo de Disprocar está respaldado en parte por pollo que todavía está guardado.</li>
+    <li><b>Pendiente por agregar:</b> comisiones de Yummy y PedidosYa; comisiones del banco por recibir pagos y por hacer transferencias; mantenimiento del punto de venta. También faltan los impuestos del mes y lo que retira el dueño. Con esto el resultado operativo va a bajar.</li>
+  </ul>
+
+  <details id="notas">
+    <summary>Cómo se calcularon</summary>
+    <ul>
+      <li>Venta real: cuadres diarios de noviembre, con la venta en bolívares llevada a dólares y descontada la brecha cambiaria del día.</li>
+      <li>Gastos: archivo de gastos de noviembre, columna en dólares ajustados (tasa BCV × factor 0,85). Los pagos hechos en dólares se toman completos.</li>
+      <li>Costo de ventas: materia prima e ingredientes, compras mixtas, bebidas y empaques. Otros gastos operativos: servicios, contabilidad, publicidad, mantenimiento, transporte y delivery, limpieza y otros.</li>
+      <li>Punto de equilibrio: gastos fijos (nómina, alquiler y otros gastos operativos) ÷ (1 − costo de ventas ÷ venta).</li>
+      <li>Nómina: el archivo no trae la nómina de la semana del 7 de noviembre; se suma una igual en dólares a la del 14, como indicó Juan.</li>
+      <li>Alquiler: se toman completos los tres pagos del archivo, como indicó Juan.</li>
+      <li>SENIAT y SIGAT son montos aproximados indicados por Juan, no del archivo de deudas.</li>
+      <li>El 17 de noviembre se vendió muy poco (4 pedidos) porque se estaba haciendo mantenimiento a los aires.</li>
+      <li>El saldo de Confiaca (276 dólares) está por confirmar.</li>
+      <li>La suma por canal da un poco más que la venta del mes (unos 24 dólares) por cómo se asignan algunas comandas; los porcentajes por canal usan esa suma.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+(function () {
+  const num = (v) => (v === null || v === undefined || v === '' ? 0 : +v);
+  const COGS = ['Materia prima e ingredientes', 'Bebidas', 'Empaques y desechables', 'Compras mixtas'];
+  window.rnBucket = (r) => {
+    if (r.tipo_movimiento !== 'Gasto pagado') return 'Préstamo';
+    if ((r.concepto || '').includes('Abono Confiaca')) return 'Pago de deuda';
+    if (r.categoria === 'Equipos y mobiliario') return 'Inversión';
+    if (COGS.includes(r.categoria)) return 'Costo de ventas';
+    if (r.categoria === 'Nómina y beneficios') return 'Nómina';
+    if (r.categoria === 'Alquiler') return 'Alquiler';
+    return 'Otros gastos operativos';
+  };
+  window.rnNum = num;
+  // Suma de un rubro con los ajustes indicados por Juan (agregar o reemplazar)
+  window.rnSum = (gastos, ajustes, bucket, field) => {
+    let t = gastos.filter((r) => window.rnBucket(r) === bucket).reduce((s, r) => s + num(r[field]), 0);
+    (ajustes || []).filter((a) => a.bucket === bucket).forEach((a) => { t = a.tipo === 'reemplazar' ? num(a[field]) : t + num(a[field]); });
+    return t;
+  };
+})();
+
+dash.calc('pyg', {
+  title: 'Estado de resultados de noviembre',
+  description: 'Venta real de noviembre menos los gastos operativos del archivo de gastos, más la nómina del 7 de noviembre supuesta por Juan.',
+  inputs: ['gastos', 'mensual', 'ajustes'],
+  fn: (gastos, mensual, ajustes) => {
+    const n = (v) => (v === null || v === undefined || v === '' ? 0 : +v);
+    const nov = mensual.find((m) => m.mes === '2026-11');
+    if (!nov) return [];
+    const venta = n(nov.venta_real);
+    const sum = (b, cats) => gastos.filter((r) => window.rnBucket(r) === b && (!cats || cats.includes(r.categoria))).reduce((s, r) => s + n(r.usd_ajustado), 0);
+    const ing = sum('Costo de ventas', ['Materia prima e ingredientes', 'Compras mixtas']);
+    const beb = sum('Costo de ventas', ['Bebidas']);
+    const emp = sum('Costo de ventas', ['Empaques y desechables']);
+    const cogs = ing + beb + emp;
+    const nom = window.rnSum(gastos, ajustes, 'Nómina', 'usd_ajustado');
+    const alq = window.rnSum(gastos, ajustes, 'Alquiler', 'usd_ajustado');
+    const otr = sum('Otros gastos operativos');
+    const res = venta - cogs - nom - alq - otr;
+    const eqp = window.rnSum(gastos, [], 'Inversión', 'usd_ajustado');
+    const abono = window.rnSum(gastos, [], 'Pago de deuda', 'usd_ajustado');
+    const prest = window.rnSum(gastos, [], 'Préstamo', 'usd_ajustado');
+    const row = (rubro, monto, tipo) => ({ rubro, monto: Math.round(monto * 100) / 100, pct: Math.round((monto / venta) * 1000) / 10, tipo });
+    return [
+      row('Venta real', venta, 'total'),
+      row('Costo de ventas', cogs, 'linea'),
+      row('Ingredientes y compras mixtas', ing, 'sub'),
+      row('Bebidas', beb, 'sub'),
+      row('Empaques y desechables', emp, 'sub'),
+      row('Margen bruto', venta - cogs, 'total'),
+      row('Nómina y beneficios', nom, 'linea'),
+      row('Alquiler', alq, 'linea'),
+      row('Otros gastos operativos', otr, 'linea'),
+      row('Resultado operativo', res, 'total'),
+      row('Equipos (sillas, panel LED)', eqp, 'linea'),
+      row('Abono a deudas (Confiaca)', abono, 'linea'),
+      row('Préstamo a Ángel', prest, 'linea'),
+      row('Quedó después de todos los pagos', res - eqp - abono - prest, 'total'),
+    ];
+  },
+});
+
+dash.calc('costos_cat', {
+  title: 'Gasto operativo por categoría',
+  description: 'Suma de dólares ajustados por categoría, sin equipos, abono de deuda ni préstamo, más la nómina del 7 de noviembre supuesta.',
+  inputs: ['gastos', 'ajustes'],
+  fn: (gastos, ajustes) => {
+    const n = (v) => (v === null || v === undefined || v === '' ? 0 : +v);
+    const m = new Map();
+    gastos.forEach((r) => {
+      const b = window.rnBucket(r);
+      if (b === 'Inversión' || b === 'Pago de deuda' || b === 'Préstamo') return;
+      m.set(r.categoria, (m.get(r.categoria) || 0) + n(r.usd_ajustado));
+    });
+    ajustes.forEach((a) => m.set(a.categoria, a.tipo === 'reemplazar' ? n(a.usd_ajustado) : (m.get(a.categoria) || 0) + n(a.usd_ajustado)));
+    return [...m].map(([categoria, monto]) => ({ categoria, monto: Math.round(monto * 100) / 100 })).sort((a, b) => b.monto - a.monto);
+  },
+});
+
+dash.calc('fuera', {
+  title: 'Salidas que no son gasto del mes',
+  description: 'Compras de equipos, abono a deuda y préstamo, sacados del resultado operativo.',
+  inputs: ['gastos'],
+  fn: (gastos) => {
+    const n = (v) => (v === null || v === undefined || v === '' ? 0 : +v);
+    const tipos = { 'Inversión': 'Inversión en equipos', 'Pago de deuda': 'Abono a deuda', 'Préstamo': 'Préstamo por cobrar' };
+    return gastos.filter((r) => tipos[window.rnBucket(r)]).map((r) => ({ concepto: r.concepto, tipo: tipos[window.rnBucket(r)], monto: Math.round(n(r.usd_ajustado) * 100) / 100 }));
+  },
+});
+
+dash.calc('canales_nov', {
+  title: 'Canales en noviembre',
+  description: 'Pedidos, venta real y ticket por canal en noviembre, con su parte de la venta.',
+  inputs: ['canales'],
+  fn: (canales) => {
+    const n = (v) => (v === null || v === undefined || v === '' ? 0 : +v);
+    const rows = canales.filter((r) => r.mes === '2026-11');
+    const tot = rows.reduce((s, r) => s + n(r.venta_real), 0);
+    return rows.map((r) => ({ canal: r.canal, pedidos: n(r.pedidos), venta_real: n(r.venta_real), ticket_real: n(r.ticket_real), pct: Math.round((n(r.venta_real) / tot) * 1000) / 10 })).sort((a, b) => b.venta_real - a.venta_real);
+  },
+});
+
+dash.calc('escenarios', {
+  title: 'Resultado de noviembre con otras formas de medir',
+  description: 'El resultado operativo con el factor de brecha de 0,85, y con venta y gastos a tasa BCV sin descontar la brecha.',
+  inputs: ['gastos', 'mensual', 'ajustes'],
+  fn: (gastos, mensual, ajustes) => {
+    const n = (v) => (v === null || v === undefined || v === '' ? 0 : +v);
+    const nov = mensual.find((m) => m.mes === '2026-11');
+    if (!nov) return [];
+    const venta = n(nov.venta_real), nominal = n(nov.venta_nominal_bcv);
+    const B = ['Costo de ventas', 'Nómina', 'Alquiler', 'Otros gastos operativos'];
+    const base = venta - B.reduce((s, b) => s + window.rnSum(gastos, ajustes, b, 'usd_ajustado'), 0);
+    const gastoBcv = B.reduce((s, b) => s + window.rnSum(gastos, ajustes, b, 'usd_bcv'), 0);
+    const nominalRes = nominal - gastoBcv;
+    const row = (escenario, r, base) => ({ escenario, resultado: Math.round(r * 100) / 100, margen: Math.round((r / (base || venta)) * 1000) / 10 });
+    return [
+      row('Base (factor 0,85 del archivo de gastos)', base),
+      row('Todo a tasa BCV, sin descontar brecha', nominalRes, nominal),
+    ];
+  },
+});
+
+dash.calc('kpi', {
+  title: 'Indicadores de noviembre',
+  description: 'Venta, resultado, márgenes, punto de equilibrio y deudas de noviembre, y pedidos frente a noviembre de 2025.',
+  inputs: ['gastos', 'mensual', 'deudas', 'historico', 'ajustes'],
+  fn: (gastos, mensual, deudas, historico, ajustes) => {
+    const n = (v) => (v === null || v === undefined || v === '' ? 0 : +v);
+    const nov = mensual.find((m) => m.mes === '2026-11');
+    const oct = mensual.find((m) => m.mes === '2026-10');
+    if (!nov) return [];
+    const venta = n(nov.venta_real);
+    const by = (b, cats) => gastos.filter((r) => window.rnBucket(r) === b && (!cats || cats.includes(r.categoria))).reduce((s, r) => s + n(r.usd_ajustado), 0);
+    const cogs = by('Costo de ventas');
+    const food = by('Costo de ventas', ['Materia prima e ingredientes', 'Compras mixtas']);
+    const nom = window.rnSum(gastos, ajustes, 'Nómina', 'usd_ajustado'), alq = window.rnSum(gastos, ajustes, 'Alquiler', 'usd_ajustado'), otr = by('Otros gastos operativos');
+    const fijos = nom + alq + otr;
+    const res = venta - cogs - fijos;
+    const fuera = ['Inversión', 'Pago de deuda', 'Préstamo'].reduce((s, b) => s + window.rnSum(gastos, [], b, 'usd_ajustado'), 0);
+    const neto = res - fuera;
+    const eq = fijos / (1 - cogs / venta);
+    const deuda = deudas.reduce((s, r) => s + n(r.saldo_usd), 0);
+    const nov25 = historico.find((h) => h.mes === '2025-11');
+    const r2 = (x) => Math.round(x * 100) / 100, p1 = (x) => Math.round(x * 1000) / 10;
+    return [{
+      venta: r2(venta),
+      cambio_venta: oct ? p1(venta / n(oct.venta_real) - 1) : null,
+      resultado: r2(res),
+      margen: p1(res / venta),
+      neto: r2(neto),
+      neto_pct: p1(neto / venta),
+      cogs_pct: p1(cogs / venta),
+      food_pct: p1(food / venta),
+      prime_pct: p1((cogs + nom) / venta),
+      equilibrio: r2(eq),
+      equilibrio_dia: r2(eq / n(nov.dias)),
+      venta_dia: r2(venta / n(nov.dias)),
+      pedidos: n(nov.pedidos),
+      ticket: r2(n(nov.ticket_real)),
+      pedidos_yoy: nov25 ? p1(n(nov.pedidos) / n(nov25.pedidos) - 1) : null,
+      deudas: r2(deuda),
+      deuda_meses: Math.round((deuda / res) * 10) / 10,
+    }];
+  },
+});
+</script>
+
+<script>
+(function () {
+  const loc = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['$', ''] });
+  const usd = loc.format('$,.0f');
+  const usd2 = loc.format('$,.2f');
+  const pct = (v) => loc.format(',.1f')(v) + '%';
+  const sgn = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + loc.format(',.1f')(Math.abs(v)) + '%';
+  window.rnFmt = { usd, usd2, pct, sgn };
+
+  const kpi = () => { const k = dash.data('kpi'); return k.status === 'ok' && k.data && k.data[0] ? k.data[0] : null; };
+  const txt = (name, f, cls) => dash.draw(name, (el) => {
+    const k = kpi();
+    el.classList.remove('rn-good', 'rn-bad');
+    if (!k) { el.textContent = '—'; return; }
+    el.textContent = f(k);
+    if (cls) { const c = cls(k); if (c) el.classList.add(c); }
+  });
+  txt('venta', (k) => usd(k.venta));
+  txt('resultado', (k) => usd(k.resultado));
+  txt('margen', (k) => pct(k.margen));
+  txt('t_venta', (k) => usd(k.venta));
+  txt('t_cambio', (k) => sgn(k.cambio_venta), (k) => (k.cambio_venta >= 0 ? 'rn-good' : 'rn-bad'));
+  txt('t_res', (k) => usd(k.resultado));
+  txt('t_margen', (k) => pct(k.margen));
+  txt('neto', (k) => usd(k.neto));
+  txt('t_neto', (k) => usd(k.neto));
+  txt('t_netopct', (k) => pct(k.neto_pct));
+  txt('t_cogs', (k) => pct(k.cogs_pct));
+  txt('t_prime', (k) => pct(k.prime_pct));
+  txt('t_eq', (k) => usd(k.equilibrio));
+  txt('t_eqdia', (k) => usd(k.equilibrio_dia));
+  txt('t_deuda', (k) => usd(k.deudas));
+  txt('t_deudameses', (k) => loc.format(',.1f')(k.deuda_meses));
+  txt('h_prime', (k) => pct(k.prime_pct));
+  txt('h_cogs', (k) => pct(k.cogs_pct));
+  txt('h_food', (k) => pct(k.food_pct));
+  txt('h_ped', (k) => loc.format(',d')(k.pedidos));
+  txt('h_ticket', (k) => usd2(k.ticket));
+  txt('h_yoy', (k) => sgn(k.pedidos_yoy), (k) => (k.pedidos_yoy >= 0 ? 'rn-good' : 'rn-bad'));
+  txt('h_eqdia', (k) => usd(k.equilibrio_dia));
+  txt('h_dia', (k) => usd(k.venta_dia));
+  txt('h_deuda', (k) => usd(k.deudas));
+
+  const tbody = (name, id, key, cells, rowClass) => dash.draw(name, (el) => {
+    const d = dash.data(id);
+    el.replaceChildren();
+    if (d.status !== 'ok') {
+      if (d.status === 'error') { const tr = el.insertRow(); const td = tr.insertCell(); td.colSpan = 5; td.textContent = 'No se pudieron cargar estos datos.'; }
+      return;
+    }
+    d.data.forEach((r) => {
+      const tr = el.insertRow();
+      tr.dataset.key = encodeURIComponent(r[key]);
+      if (rowClass) { const c = rowClass(r); if (c) tr.className = c; }
+      cells.forEach(([f, cls, extra]) => { const td = tr.insertCell(); td.textContent = f(r); if (cls) td.className = cls; if (extra) { const c = extra(r); if (c) td.classList.add(c); } });
+    });
+  });
+  tbody('pyg', 'pyg', 'rubro', [[(r) => r.rubro], [(r) => usd(r.monto), 'num'], [(r) => pct(r.pct), 'num']], (r) => (r.tipo === 'total' ? 'rn-total' : r.tipo === 'sub' ? 'rn-sub' : ''));
+  tbody('escenarios', 'escenarios', 'escenario', [[(r) => r.escenario], [(r) => usd(r.resultado), 'num'], [(r) => pct(r.margen), 'num']]);
+  tbody('canales', 'canales_nov', 'canal', [[(r) => r.canal], [(r) => loc.format(',d')(r.pedidos), 'num'], [(r) => usd(r.venta_real), 'num'], [(r) => usd2(r.ticket_real), 'num'], [(r) => pct(r.pct), 'num']]);
+  tbody('deudas', 'deudas', 'acreedor', [[(r) => r.acreedor + ' · ' + r.concepto], [(r) => usd(+r.saldo_usd), 'num'], [(r) => r.nota]]);
+  tbody('fuera', 'fuera', 'concepto', [[(r) => r.concepto], [(r) => r.tipo], [(r) => usd(r.monto), 'num']]);
+})();
+</script>
+
+<script>
+(function () {
+  const F = () => window.rnFmt;
+  const tipIn = (el) => { let t = el.querySelector('.rn-tip'); if (!t) { t = document.createElement('div'); t.className = 'rn-tip'; t.hidden = true; el.appendChild(t); } return t; };
+  const place = (el, tip, x, y) => { const w = el.clientWidth; tip.hidden = false; const tw = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(w - tw, x - tw / 2)) + 'px'; tip.style.top = Math.max(0, y - tip.offsetHeight - 8) + 'px'; };
+
+  // Barras horizontales: gasto por categoría
+  dash.draw('costos', (el) => {
+    const d = dash.data('costos_cat');
+    el.replaceChildren();
+    if (d.status !== 'ok') { if (d.status === 'error') el.textContent = 'No se pudieron cargar los gastos.'; else el.textContent = '—'; return; }
+    const rows = d.data;
+    const W = el.clientWidth || 400, bh = 22, gap = 6;
+    const svg = d3.select(el).append('svg').attr('width', W).attr('role', 'img').attr('aria-label', 'Gasto operativo de noviembre por categoría, en dólares');
+    const lbl = svg.append('g');
+    let lw = 0;
+    rows.forEach((r) => { const t = lbl.append('text').text(r.categoria); lw = Math.max(lw, t.node().getComputedTextLength()); });
+    lbl.remove();
+    lw = Math.min(lw + 10, W * 0.45);
+    const vw = 62;
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.monto) || 1]).range([0, Math.max(40, W - lw - vw)]);
+    const H = rows.length * (bh + gap);
+    svg.attr('height', H).attr('viewBox', `0 0 ${W} ${H}`);
+    const g = svg.selectAll('g.r').data(rows).join('g').attr('class', 'r').attr('transform', (r, i) => `translate(0,${i * (bh + gap)})`);
+    g.append('text').attr('x', lw - 8).attr('y', bh / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((r) => r.categoria);
+    g.append('rect').attr('class', 'rn-bar').attr('x', lw).attr('height', bh).attr('rx', 3).attr('width', (r) => Math.max(1, x(r.monto))).style('fill', (r, i) => (i < 1 ? dash.colors[0] : dash.colors[0])).style('opacity', (r, i) => (i === 0 ? 1 : 0.72));
+    g.append('text').attr('x', (r) => lw + x(r.monto) + 6).attr('y', bh / 2).attr('dy', '0.35em').text((r) => F().usd(r.monto));
+  });
+
+  // Columnas: venta real por mes
+  dash.draw('ventas', (el) => {
+    const d = dash.data('mensual');
+    el.replaceChildren();
+    if (d.status !== 'ok') { if (d.status === 'error') el.textContent = 'No se pudieron cargar las ventas.'; else el.textContent = '—'; return; }
+    const rows = d.data.map((r) => ({ mes: r.mes, nombre: r.nombre, venta: +r.venta_real, pedidos: +r.pedidos, ticket: +r.ticket_real }));
+    const W = el.clientWidth || 400, H = 260, m = { t: 22, r: 8, b: 24, l: 8 };
+    const x = d3.scaleBand().domain(rows.map((r) => r.mes)).range([m.l, W - m.r]).padding(0.22);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.venta) * 1.12]).range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Venta real por mes de enero a noviembre de 2026');
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-axis)');
+    const g = svg.selectAll('g.c').data(rows).join('g').attr('class', 'c');
+    g.append('rect').attr('class', 'rn-bar').attr('x', (r) => x(r.mes)).attr('width', x.bandwidth()).attr('y', (r) => y(r.venta)).attr('height', (r) => H - m.b - y(r.venta)).attr('rx', 3)
+      .style('fill', dash.colors[0]).style('opacity', (r) => (r.mes === '2026-11' ? 1 : 0.55));
+    g.append('text').attr('x', (r) => x(r.mes) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').text((r) => r.nombre);
+    const showVals = x.bandwidth() > 34;
+    if (showVals) g.append('text').attr('x', (r) => x(r.mes) + x.bandwidth() / 2).attr('y', (r) => y(r.venta) - 5).attr('text-anchor', 'middle').text((r) => d3.format('.1f')(r.venta / 1000).replace('.', ',') + 'k');
+    const tip = tipIn(el);
+    g.append('rect').attr('x', (r) => x(r.mes)).attr('width', x.bandwidth()).attr('y', m.t).attr('height', H - m.b - m.t).style('fill', 'transparent')
+      .on('pointerenter pointermove', (ev, r) => {
+        tip.replaceChildren();
+        const a = document.createElement('div'); a.textContent = r.nombre + ' 2026'; a.style.fontWeight = '600';
+        const b = document.createElement('div'); b.textContent = 'Venta real: ' + F().usd(r.venta);
+        const c = document.createElement('div'); c.textContent = 'Pedidos: ' + r.pedidos + ' · Ticket: ' + F().usd2(r.ticket);
+        tip.append(a, b, c);
+        place(el, tip, x(r.mes) + x.bandwidth() / 2, y(r.venta));
+      })
+      .on('pointerleave', () => { tip.hidden = true; });
+  });
+})();
+</script>

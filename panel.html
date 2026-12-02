@@ -1,0 +1,383 @@
+<style>
+.cu { font-family: var(--font-anthropic-sans); color: var(--color-fg); max-width: 1280px; margin-inline: auto; }
+.cu h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-xs); }
+.cu .lead { font-size: var(--cds-font-size-body); color: var(--color-fg); max-width: 60rem; margin: 0 0 var(--cds-gap-lg); line-height: 1.5; }
+.cu .muted { color: var(--color-fg-muted); }
+.cu .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--cds-gap-md); margin-bottom: var(--cds-gap-xl); }
+.cu .tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); }
+.cu .tile .lab { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.cu .tile .big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: var(--cds-gap-xs) 0; display: block; }
+.cu .tile .sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.cu h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-xl) 0 var(--cds-gap-sm); }
+.cu .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: var(--cds-gap-md); }
+.cu .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.cu .card.wide { grid-column: 1 / -1; }
+.cu .card h3 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.cu .card .note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); line-height: 1.45; }
+.cu .chart { position: relative; min-height: 260px; }
+.cu .chart.tall { min-height: 280px; }
+.cu .up { color: var(--color-ok); }
+.cu .down { color: var(--color-bad); }
+.cu .tile b, .cu .card b, .cu li b, .cu p b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.cu ol, .cu ul { padding-left: 1.2rem; margin: 0; }
+.cu li { margin: 0 0 var(--cds-gap-sm); line-height: 1.5; font-size: var(--cds-font-size-body); }
+.cu li .t { font-weight: 600; }
+.cu table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.cu th { text-align: right; color: var(--color-fg-muted); font-weight: 500; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); position: sticky; top: 0; background: var(--color-panel); }
+.cu td { text-align: right; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
+.cu th:first-child, .cu td:first-child { text-align: left; }
+.cu .scroll { max-height: 22rem; overflow: auto; }
+.cu .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--cds-gap-md); }
+.cu .kpis .card p { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; line-height: 1.45; }
+.cu .kpis .card h3 { font-size: var(--cds-font-size-body); }
+.cu details { margin-top: var(--cds-gap-xl); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.cu details dt { font-weight: 600; color: var(--color-fg); margin-top: var(--cds-gap-sm); }
+.cu details dd { margin: 0; line-height: 1.45; }
+.ch-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-sm); }
+.ch-li { display: inline-flex; align-items: center; gap: 6px; }
+.ch-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.ch-sw-line { height: 3px; border-radius: 2px; }
+.ch-box { position: relative; }
+.ch-svg { display: block; overflow: visible; }
+.ch-tick { fill: var(--color-fg-muted); font-size: 11px; font-family: var(--font-anthropic-sans); }
+.ch-grid { stroke: var(--cds-chart-grid); stroke-width: 1; }
+.ch-axis { stroke: var(--cds-chart-axis); stroke-width: 1; }
+.ch-ref { stroke: var(--cds-chart-reference); stroke-dasharray: 4 3; }
+.ch-hover { stroke: var(--cds-chart-axis); stroke-width: 1; pointer-events: none; }
+.ch-line { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ch-bar { transition: opacity .15s; }
+.ch-bar.ch-dim { opacity: .45; }
+.ch-tip { position: absolute; top: 0; z-index: 2; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); pointer-events: none; white-space: nowrap; }
+.ch-tip-h { color: var(--cds-text-secondary); margin-bottom: 2px; }
+.ch-tip-r { display: flex; align-items: center; gap: 6px; }
+.ch-tip-n { flex: 1; }
+.ch-tip-v { font-variant-numeric: tabular-nums; margin-left: var(--cds-gap-sm); }
+.cu .filtros { display: flex; flex-wrap: wrap; align-items: end; gap: var(--cds-gap-sm) var(--cds-gap-md); margin-bottom: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.cu .filtros label { display: flex; flex-direction: column; gap: 4px; }
+.cu .filtros input[type=date] { font: inherit; color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 4px 8px; height: 2rem; }
+.cu .atajos { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); }
+.cu .atajos button { font: inherit; color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 4px 10px; height: 2rem; cursor: pointer; }
+.cu .atajos button[aria-pressed=true] { border-color: var(--color-fg); }
+.cu .resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: var(--cds-gap-sm); margin-bottom: var(--cds-gap-md); min-height: 3.6rem; }
+.cu .resumen .r-lab { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.cu .resumen .r-val { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-heading); font-variant-numeric: tabular-nums; }
+.cu .resumen .r-sub { font-size: var(--cds-font-size-caption); }
+.ch-seg { fill: #fff; font-size: 10px; font-weight: 600; font-family: var(--font-anthropic-sans); pointer-events: none; }
+.cu .tabla-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--cds-gap-sm); margin-bottom: var(--cds-gap-xs); }
+.cu .tabla-top h3 { margin: 0; }
+.cu td.sube::after, .cu td.baja::after { font-size: 9px; margin-left: 3px; color: var(--color-fg-muted); }
+.cu td.sube::after { content: '▲'; }
+.cu td.baja::after { content: '▼'; }
+.cu .note-top { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); }
+.cu .tile .sub b.up { color: var(--color-ok); }
+.cu .tile .sub b.down { color: var(--color-bad); }
+.cu .hall-list { list-style: none; padding: 0; margin: 0; }
+.cu .hall-list li { position: relative; padding-left: 1.4rem; }
+.cu .hall-list li::before { position: absolute; left: 0; top: 0; font-size: 11px; color: var(--color-fg-muted); content: '•'; }
+.cu .hall-list li.sube::before { content: '▲'; }
+.cu .hall-list li.baja::before { content: '▼'; }
+.cu .top-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: var(--cds-gap-md); margin-bottom: var(--cds-gap-xl); }
+.cu .tile .det { margin-top: var(--cds-gap-sm); padding-top: var(--cds-gap-xs); border-top: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.cu .tile .det-r { display: flex; justify-content: space-between; gap: var(--cds-gap-sm); }
+.cu .tile .det-r b { color: var(--color-fg); font-variant-numeric: tabular-nums; }
+[data-dash-source-state=empty] { color: transparent; }
+[data-dash-source-state=refreshing] { opacity: .5; }
+</style>
+
+<div class="cu">
+  <h1 id="titulo">Cuate — ventas 2026</h1>
+  <p class="lead">De enero a noviembre el restaurante facturó <b data-draw="k_venta" data-source="kpi" data-row="0" data-field="venta_real_ytd">—</b> reales en <b data-draw="k_ped" data-source="kpi" data-row="0" data-field="pedidos_ytd">—</b> pedidos. El problema de los últimos meses es el tráfico: de septiembre a noviembre se atendieron <b data-draw="k_pd_b" data-source="kpi" data-row="0" data-field="pedidos_dia_ago_oct">—</b> pedidos por día frente a <b data-draw="k_pd_a" data-source="kpi" data-row="0" data-field="pedidos_dia_ene_may">—</b> de enero a mayo (<b data-draw="k_pd_c" data-source="kpi" data-row="0" data-field="cambio_pedidos_dia">—</b>), y <b data-draw="k_yoy" data-source="kpi" data-row="0" data-field="cambio_yoy_ago_oct">—</b> frente a los mismos meses de 2025.</p>
+
+  <div class="tiles">
+    <div class="tile"><div class="lab">Venta real · ene–nov</div><span class="big" data-draw="k_venta" data-source="kpi" data-row="0" data-field="venta_real_ytd">—</span><div class="sub">después de descontar la brecha</div></div>
+    <div class="tile"><div class="lab">Pedidos · ene–nov</div><span class="big" data-draw="k_ped" data-source="kpi" data-row="0" data-field="pedidos_ytd">—</span><div class="sub">mesas, delivery y apps</div></div>
+    <div class="tile"><div class="lab">Venta real por día · noviembre</div><span class="big" data-draw="k_vrd" data-source="kpi" data-row="0" data-field="vrd_oct">—</span><div class="sub"><b data-draw="k_vrd_c" data-source="kpi" data-row="0" data-field="cambio_vrd_oct">—</b> vs octubre</div></div>
+    <div class="tile"><div class="lab">Ticket real promedio · ene–nov</div><span class="big" data-draw="k_tk" data-source="kpi" data-row="0" data-field="ticket_real_ytd">—</span><div class="sub">venta real ÷ pedidos</div></div>
+    <div class="tile"><div class="lab">Perdido por la brecha · ene–nov</div><span class="big" data-draw="k_brecha" data-source="kpi" data-row="0" data-field="perdida_brecha_ytd">—</span><div class="sub"><b data-draw="k_brecha_p" data-source="kpi" data-row="0" data-field="pct_brecha">—</b> de lo cobrado a tasa BCV</div></div>
+    <div class="tile"><div class="lab">Cobrado en divisas · ene–nov</div><span class="big" data-draw="k_div" data-source="kpi" data-row="0" data-field="pct_divisas_ytd">—</span><div class="sub">efectivo USD, Zelle y Binance</div></div>
+  </div>
+
+  <h2 id="semana">Última semana registrada: <span data-draw="sem_fecha" data-source="semana_ult" data-row="0" data-field="desde">—</span> al <span data-draw="sem_fecha" data-source="semana_ult" data-row="0" data-field="hasta">—</span></h2>
+  <p class="note-top">Cada cuadro compara con la semana anterior y con el promedio de las 8 semanas previas. «A domicilio» suma delivery propio, Yummy y PedidosYa.</p>
+  <div class="tiles">
+    <div class="tile"><div class="lab">Venta real</div><span class="big" data-draw="s_val" data-source="semana_ult" data-where="metrica=venta_real" data-field="ultima">—</span><div class="sub"><b data-draw="s_ant" data-source="semana_ult" data-where="metrica=venta_real" data-field="cambio_ant">—</b> vs semana anterior</div><div class="sub"><b data-draw="s_prom" data-source="semana_ult" data-where="metrica=venta_real" data-field="cambio_prom">—</b> vs promedio 8 semanas</div></div>
+    <div class="tile"><div class="lab">Pedidos</div><span class="big" data-draw="s_val" data-source="semana_ult" data-where="metrica=pedidos" data-field="ultima">—</span><div class="sub"><b data-draw="s_ant" data-source="semana_ult" data-where="metrica=pedidos" data-field="cambio_ant">—</b> vs semana anterior</div><div class="sub"><b data-draw="s_prom" data-source="semana_ult" data-where="metrica=pedidos" data-field="cambio_prom">—</b> vs promedio 8 semanas</div></div>
+    <div class="tile"><div class="lab">Ticket real</div><span class="big" data-draw="s_val" data-source="semana_ult" data-where="metrica=ticket_real" data-field="ultima">—</span><div class="sub"><b data-draw="s_ant" data-source="semana_ult" data-where="metrica=ticket_real" data-field="cambio_ant">—</b> vs semana anterior</div><div class="sub"><b data-draw="s_prom" data-source="semana_ult" data-where="metrica=ticket_real" data-field="cambio_prom">—</b> vs promedio 8 semanas</div></div>
+    <div class="tile"><div class="lab">Entró en divisas</div><span class="big" data-draw="s_val" data-source="semana_ult" data-where="metrica=divisas" data-field="ultima">—</span><div class="sub"><b data-draw="s_ant" data-source="semana_ult" data-where="metrica=divisas" data-field="cambio_ant">—</b> vs semana anterior</div><div class="sub"><b data-draw="s_prom" data-source="semana_ult" data-where="metrica=divisas" data-field="cambio_prom">—</b> vs promedio 8 semanas</div><div class="det">
+        <div class="det-r"><span>Efectivo USD</span><b data-draw="s_det" data-source="semana_ult" data-where="metrica=div_efectivo" data-field="ultima">—</b></div>
+        <div class="det-r"><span>Zelle</span><b data-draw="s_det" data-source="semana_ult" data-where="metrica=div_zelle" data-field="ultima">—</b></div>
+        <div class="det-r"><span>Binance</span><b data-draw="s_det" data-source="semana_ult" data-where="metrica=div_binance" data-field="ultima">—</b></div>
+        <div class="det-r"><span>PayPal</span><b data-draw="s_det" data-source="semana_ult" data-where="metrica=div_paypal" data-field="ultima">—</b></div>
+        <div class="det-r"><span>Sin identificar</span><b data-draw="s_det" data-source="semana_ult" data-where="metrica=div_otros" data-field="ultima">—</b></div>
+      </div></div>
+    <div class="tile"><div class="lab">% cobrado en divisas</div><span class="big" data-draw="s_val" data-source="semana_ult" data-where="metrica=pct_divisas" data-field="ultima">—</span><div class="sub"><b data-draw="s_ant" data-source="semana_ult" data-where="metrica=pct_divisas" data-field="cambio_ant">—</b> vs semana anterior</div><div class="sub"><b data-draw="s_prom" data-source="semana_ult" data-where="metrica=pct_divisas" data-field="cambio_prom">—</b> vs promedio 8 semanas</div></div>
+    <div class="tile"><div class="lab">% pedidos a domicilio</div><span class="big" data-draw="s_val" data-source="semana_ult" data-where="metrica=pct_domicilio" data-field="ultima">—</span><div class="sub"><b data-draw="s_ant" data-source="semana_ult" data-where="metrica=pct_domicilio" data-field="cambio_ant">—</b> vs semana anterior</div><div class="sub"><b data-draw="s_prom" data-source="semana_ult" data-where="metrica=pct_domicilio" data-field="cambio_prom">—</b> vs promedio 8 semanas</div></div>
+    <div class="tile"><div class="lab">Propinas</div><span class="big" data-draw="s_val" data-source="semana_ult" data-where="metrica=propinas" data-field="ultima">—</span><div class="sub"><b data-draw="s_ant" data-source="semana_ult" data-where="metrica=propinas" data-field="cambio_ant">—</b> vs semana anterior</div><div class="sub"><b data-draw="s_prom" data-source="semana_ult" data-where="metrica=propinas" data-field="cambio_prom">—</b> vs promedio 8 semanas</div></div>
+  </div>
+
+  <div class="top-grid">
+    <div class="card" id="hallazgos">
+      <h3>Lo que cambió en <span data-draw="h_mes" data-source="hallazgos" data-row="0" data-field="mes">—</span> frente al mes anterior</h3>
+      <p class="note">Solo aparecen los cambios grandes: 5% o más en venta, pedidos y ticket, y 1,5 puntos o más en los porcentajes. ▲ subió, ▼ bajó.</p>
+      <ul class="hall-list" data-draw="h_lista" data-source="hallazgos"></ul>
+    </div>
+    <div class="card" id="divisas">
+      <h3>Entradas en divisas</h3>
+      <p class="note">Efectivo USD, Zelle, Binance y PayPal, en dólares. Binance y PayPal se separan por el color de la celda en OTROS (verde y azul); antes de julio casi nada está pintado y queda como «sin identificar».</p>
+      <div class="filtros">
+        <label>Desde <input class="fd-desde" type="date" min="2026-01-01" aria-label="Desde (divisas)"></label>
+        <label>Hasta <input class="fd-hasta" type="date" min="2026-01-01" aria-label="Hasta (divisas)"></label>
+        <label>Agrupar
+          <select class="dash-select fd-agrupar" aria-label="Agrupar divisas">
+            <option value="dia">Por día</option>
+            <option value="semana">Por semana</option>
+            <option value="mes">Por mes</option>
+          </select>
+        </label>
+        <div class="atajos">
+          <button type="button" class="fd-atajo" data-d="2026-01-01">Todo</button>
+          <button type="button" class="fd-atajo" data-d="2026-07-01">Desde julio</button>
+          <button type="button" class="fd-atajo" data-d="2026-11-01" data-h="2026-11-30">Noviembre</button>
+          <button type="button" class="fd-atajo" data-ult="7">Última semana</button>
+        </div>
+      </div>
+      <div class="resumen" data-draw="d_res" data-source="divisas_periodo"></div>
+      <div class="chart" data-draw="d_chart" data-source="divisas_periodo"></div>
+    </div>
+  </div>
+
+  <h2 id="ventas">Ventas y tráfico</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Venta real por mes</h3>
+      <p class="note">Barras: venta real en USD. Línea: la misma venta a tasa BCV. Hasta junio la brecha se calcula al 25%, en la primera quincena de julio al 20% y desde el 16 de julio al 15%: por eso julio sube aunque los pedidos no.</p>
+      <div class="chart" data-draw="c_mes" data-source="mensual"></div>
+    </div>
+    <div class="card">
+      <h3>Pedidos por mes, 2024–2026</h3>
+      <p class="note">El número de pedidos no depende de la tasa, así que es la comparación más limpia entre años.</p>
+      <div class="chart" data-draw="c_hist" data-source="pedidos_anio"></div>
+    </div>
+    <div class="card wide" id="venta-periodo">
+      <h3>Venta real por período</h3>
+      <p class="note">Elige un rango de fechas y cómo agrupar. Por día, la línea es el promedio de los últimos 7 días. Las semanas empiezan el lunes; si el rango corta una semana o un mes, solo se suman los días incluidos.</p>
+      <div class="filtros">
+        <label>Desde <input class="f-desde" type="date" min="2026-01-01" aria-label="Desde"></label>
+        <label>Hasta <input class="f-hasta" type="date" min="2026-01-01" aria-label="Hasta"></label>
+        <label>Agrupar
+          <select class="dash-select f-agrupar" aria-label="Agrupar">
+            <option value="dia">Por día</option>
+            <option value="semana">Por semana</option>
+            <option value="mes">Por mes</option>
+          </select>
+        </label>
+        <div class="atajos">
+          <button type="button" class="f-atajo" data-d="2026-01-01" data-h="2026-11-30">Ene–nov</button>
+          <button type="button" class="f-atajo" data-d="2026-09-01" data-h="2026-11-30">Sep–nov</button>
+          <button type="button" class="f-atajo" data-d="2026-11-01" data-h="2026-11-30">Noviembre</button>
+          <button type="button" class="f-atajo" data-ult="28">Últimas 4 semanas</button>
+        </div>
+      </div>
+      <div class="resumen" data-draw="c_rango_res" data-source="venta_periodo"></div>
+      <div class="chart tall" data-draw="c_dia" data-source="venta_periodo"></div>
+    </div>
+  </div>
+
+  <h2 id="ticket">Ticket y días de la semana</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Ticket por pedido</h3>
+      <p class="note">El ticket real se ve estable porque el factor de brecha mejoró en julio. A tasa BCV, que refleja lo que pide el cliente, bajó de <b data-draw="k_tn_a" data-source="kpi" data-row="0" data-field="ticket_nom_ene_may">—</b> (ene–may) a <b data-draw="k_tn_b" data-source="kpi" data-row="0" data-field="ticket_nom_ago_oct">—</b> (sep–nov), <b data-draw="k_tn_c" data-source="kpi" data-row="0" data-field="cambio_ticket_nom">—</b>.</p>
+      <div class="chart" data-draw="c_ticket" data-source="mensual"></div>
+    </div>
+    <div class="card">
+      <h3>Venta real promedio por día de la semana</h3>
+      <p class="note">Viernes a domingo dejan <b data-draw="k_vd" data-source="kpi" data-row="0" data-field="pct_vie_dom">—</b> de la venta. Un sábado vende <b data-draw="k_sm" data-source="kpi" data-row="0" data-field="sab_vs_mar">—</b> veces lo de un martes.</p>
+      <div class="chart" data-draw="c_semana" data-source="semana"></div>
+    </div>
+  </div>
+
+  <h2 id="canales">Canales</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Pedidos por canal y mes</h3>
+      <p class="note">Salón pasó de <b data-draw="k_sa" data-source="kpi" data-row="0" data-field="salon_ene_mar">—</b> pedidos al mes (ene–mar) a <b data-draw="k_sb" data-source="kpi" data-row="0" data-field="salon_ago_oct">—</b> (sep–nov). Yummy subió de <b data-draw="k_ya" data-source="kpi" data-row="0" data-field="yummy_ene_mar">—</b> a <b data-draw="k_yb" data-source="kpi" data-row="0" data-field="yummy_ago_oct">—</b>, pero con un ticket de <b data-draw="k_ty" data-source="kpi" data-row="0" data-field="ticket_yummy">—</b> frente a <b data-draw="k_ts" data-source="kpi" data-row="0" data-field="ticket_salon">—</b> en salón.</p>
+      <div class="chart" data-draw="c_canal" data-source="canales_pivot"></div>
+    </div>
+    <div class="card">
+      <h3>Resumen por canal · ene–nov</h3>
+      <p class="note">Canal según el nombre en la columna A: «yummy», «pedidos ya», «pickup», D1–D9 (delivery propio); todo lo demás es salón. El ticket real aquí es por comanda.</p>
+      <div class="scroll">
+        <table data-source="canales" data-row-key="canal">
+          <thead><tr>
+            <th data-field="canal">Canal</th>
+            <th data-field="pedidos">Pedidos</th>
+            <th data-field="pct_pedidos">% pedidos</th>
+            <th data-field="venta_real">Venta real</th>
+            <th data-field="pct_venta">% venta</th>
+            <th data-field="ticket_real">Ticket real</th>
+            <th data-field="pct_divisas">% en divisas</th>
+            <th data-field="pedidos_mes_ene_mar">Pedidos/mes ene–mar</th>
+            <th data-field="pedidos_mes_ago_oct">Pedidos/mes sep–nov</th>
+          </tr></thead>
+          <tbody data-draw="t_canales"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card wide" id="canales-periodo">
+      <div class="tabla-top">
+        <h3>Parte de cada canal en los pedidos</h3>
+        <select class="dash-select f-per" data-param="per_canales" aria-label="Período de la tabla de canales">
+          <option value="mes">Por mes</option>
+          <option value="semana">Por semana</option>
+        </select>
+      </div>
+      <p class="note">Cada porcentaje es la parte de los pedidos del período que entró por ese canal; la flecha dice si subió o bajó frente al período anterior. Las semanas empiezan el lunes y la primera está incompleta (ver Días).</p>
+      <div class="scroll">
+        <table data-source="canales_pct" data-row-key="id">
+          <thead><tr>
+            <th data-field="etiqueta">Período</th>
+            <th data-field="dias">Días</th>
+            <th data-field="pedidos">Pedidos</th>
+            <th data-field="pct_salon">Salón</th>
+            <th data-field="pct_delivery">Delivery propio</th>
+            <th data-field="pct_yummy">Yummy</th>
+            <th data-field="pct_llevar">Para llevar</th>
+            <th data-field="pct_pedidosya">PedidosYa</th>
+            <th data-field="venta_real">Venta real</th>
+          </tr></thead>
+          <tbody data-draw="t_canales_pct"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="cobros">Cobros y brecha cambiaria</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Cómo te pagan</h3>
+      <p class="note">Parte de lo cobrado cada mes por método, a tasa BCV.</p>
+      <div class="chart" data-draw="c_mix" data-source="mix_cobro"></div>
+    </div>
+    <div class="card">
+      <h3>Dinero perdido por la brecha cada mes</h3>
+      <p class="note">Diferencia entre la venta a tasa BCV y la venta real. Baja desde julio porque el factor pasó de 0,75 a 0,85.</p>
+      <div class="chart" data-draw="c_brecha" data-source="mensual"></div>
+    </div>
+    <div class="card wide">
+      <h3>Tasa BCV del día (Bs por USD)</h3>
+      <p class="note">La tasa casi se triplicó en el año: los precios en bolívares tienen que actualizarse a diario.</p>
+      <div class="chart" data-draw="c_tasa" data-source="diario"></div>
+    </div>
+    <div class="card wide" id="cobros-periodo">
+      <div class="tabla-top">
+        <h3>Métodos de cobro y brecha por período</h3>
+        <select class="dash-select f-per" data-param="per_cobros" aria-label="Período de la tabla de cobros">
+          <option value="mes">Por mes</option>
+          <option value="semana">Por semana</option>
+        </select>
+      </div>
+      <p class="note">Parte de lo cobrado (a tasa BCV) que entró por cada método, y lo perdido por la brecha; la flecha compara con el período anterior.</p>
+      <div class="scroll">
+        <table data-source="cobros_pct" data-row-key="id">
+          <thead><tr>
+            <th data-field="etiqueta">Período</th>
+            <th data-field="dias">Días</th>
+            <th data-field="cobrado_bcv">Cobrado (tasa BCV)</th>
+            <th data-field="pct_pago_movil">Pago móvil</th>
+            <th data-field="pct_pdv">Punto de venta</th>
+            <th data-field="pct_zelle">Zelle</th>
+            <th data-field="pct_efectivo">Efectivo USD</th>
+            <th data-field="pct_binance">Binance</th>
+            <th data-field="pct_divisas">En divisas</th>
+            <th data-field="perdida_brecha">Perdido por brecha</th>
+            <th data-field="pct_brecha">% brecha</th>
+          </tr></thead>
+          <tbody data-draw="t_cobros_pct"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="servicio">Propinas y créditos</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Propinas</h3>
+      <p class="note">El porcentaje de mesas que deja propina subió de <b data-draw="k_mp_j" data-source="kpi" data-row="0" data-field="mesas_propina_jun">—</b> en junio a <b data-draw="k_mp_o" data-source="kpi" data-row="0" data-field="mesas_propina_oct">—</b> en noviembre.</p>
+      <div class="chart" data-draw="c_prop" data-source="mensual"></div>
+    </div>
+    <div class="card">
+      <h3>Saldo de créditos por cobrar</h3>
+      <p class="note">Total del bloque CRÉDITOS de cada hoja (celda L32). Al cierre está en <b data-draw="k_cr" data-source="kpi" data-row="0" data-field="creditos_ultimo">—</b>, unos <b data-draw="k_crd" data-source="kpi" data-row="0" data-field="creditos_dias_venta">—</b> días de venta.</p>
+      <div class="chart" data-draw="c_cred" data-source="diario"></div>
+    </div>
+  </div>
+
+  <h2 id="calidad">Alertas en el archivo</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Zelle que no entró al total del día</h3>
+      <p class="note">En <b data-draw="k_zn" data-source="kpi" data-row="0" data-field="dias_zelle_no_sumado">—</b> días de abril y mayo la celda TOTAL ZELLE (M2) estaba vacía o apuntaba a otra hoja ('23-05 '!J21), así que <b data-draw="k_zs" data-source="kpi" data-row="0" data-field="zelle_no_sumado">—</b> en Zelle no aparecen en el TOTAL DIA. Este dashboard sí los cuenta.</p>
+      <div class="scroll">
+        <table data-source="alertas" data-row-key="fecha">
+          <thead><tr>
+            <th data-field="fecha">Fecha</th>
+            <th data-field="zelle">Zelle en las comandas</th>
+            <th data-field="zelle_en_total_hoja">Zelle en el total</th>
+            <th data-field="diferencia">No sumado</th>
+          </tr></thead>
+          <tbody data-draw="t_alertas"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Otros puntos de control</h3>
+      <ul>
+        <li>Nueve hojas tienen el mes mal escrito en el nombre (por ejemplo «02-06» a «05-06» entre el 01-07 y el 06-07 de 2024, «01-03» en vez de 01-04 en 2026). Se corrigieron por su posición.</li>
+        <li>Las fórmulas suman rangos fijos (B2:B74, E2:E107, I2:I36). Hubo días de hasta 67 comandas: si una fila pasa del rango, ese cobro no se suma. Hoy no pasa, pero conviene usar columnas completas.</li>
+        <li>La venta real usa un factor fijo de brecha. Registrar la tasa paralela del día en una celda haría el cálculo exacto.</li>
+        <li>Días con venta real por debajo de <b data-draw="k_umb" data-source="kpi" data-row="0" data-field="umbral">—</b>: <b data-draw="k_fa" data-source="kpi" data-row="0" data-field="dias_flojos_ene_may">—</b> entre enero y mayo, <b data-draw="k_fb" data-source="kpi" data-row="0" data-field="dias_flojos_ago_oct">—</b> entre septiembre y noviembre.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 id="consejos">Qué hacer</h2>
+  <div class="card">
+    <ol>
+      <li><span class="t">Recuperar el salón entre semana.</span> Martes a jueves venden poco y el salón es el canal que más cayó. Una promoción fija de martes a jueves (por ejemplo «martes de tacos» o combo almuerzo) con meta de pedidos por día, y medirla contra este dashboard cada semana.</li>
+      <li><span class="t">Cobrar más en divisas.</span> Cada dólar que entra por punto o pago móvil vale 15% menos. Un descuento por pago en efectivo USD, Zelle o Binance menor que la brecha (5% a 8%) deja más dinero que cobrar en bolívares. Hoy solo <b data-draw="k_div" data-source="kpi" data-row="0" data-field="pct_divisas_ytd">—</b> entra en divisas.</li>
+      <li><span class="t">Subir el ticket.</span> A tasa BCV el ticket viene bajando. Sugerir bebida y postre en cada mesa, armar combos familiares y pagar a los mesoneros un incentivo por ticket promedio de su turno, no solo por propina.</li>
+      <li><span class="t">Revisar Yummy.</span> Crece en pedidos pero su ticket real es el más bajo y todo entra en bolívares, antes de la comisión de la app. Un menú para apps con combos de mayor valor y precios que cubran la comisión; y empujar el delivery propio, que tiene ticket de <b data-draw="k_td" data-source="kpi" data-row="0" data-field="ticket_delivery">—</b> y cobra <b data-draw="k_dd" data-source="kpi" data-row="0" data-field="divisas_delivery">—</b> en divisas.</li>
+      <li><span class="t">Ponerle límite a los créditos.</span> Fijar un tope por persona, un día de corte semanal y no abrir crédito nuevo a quien tenga saldo viejo.</li>
+      <li><span class="t">Pasar los cuadres a una sola tabla.</span> Una hoja de registro con columnas fecha, mesa, mesonero, hora, personas, canal y método de pago (en vez de una hoja por día) permite medir por mesonero, por franja horaria y por cubierto, y elimina los errores de fórmula.</li>
+    </ol>
+  </div>
+
+  <h2 id="nuevos">KPIs nuevos para seguir</h2>
+  <div class="kpis">
+    <div class="card"><h3>Pedidos por día</h3><p>El mejor termómetro del tráfico, sin distorsión cambiaria. Meta por día de la semana.</p></div>
+    <div class="card"><h3>Ticket a tasa BCV</h3><p>Mide cuánto pide el cliente, separado del efecto de la brecha.</p></div>
+    <div class="card"><h3>Costo de la brecha</h3><p>Dólares perdidos al mes por cobrar en bolívares, y su porcentaje sobre la venta.</p></div>
+    <div class="card"><h3>% cobrado en divisas</h3><p>Sube si funcionan los incentivos por pago en USD.</p></div>
+    <div class="card"><h3>Venta neta por canal</h3><p>Venta real de Yummy y PedidosYa después de comisión, comparada con salón y delivery propio.</p></div>
+    <div class="card"><h3>% mesas con propina y propina por mesa</h3><p>Indicador de calidad de servicio por mesonero.</p></div>
+    <div class="card"><h3>Créditos en días de venta</h3><p>Saldo por cobrar dividido entre la venta real diaria promedio.</p></div>
+    <div class="card"><h3>Días flojos por mes</h3><p>Días por debajo de un mínimo; necesita conocer el punto de equilibrio.</p></div>
+    <div class="card"><h3>Food cost % y punto de equilibrio</h3><p>Requiere registrar compras de insumos y costos fijos del mes: con eso se sabe cuánto hay que vender por día.</p></div>
+    <div class="card"><h3>Venta por cubierto y por mesonero</h3><p>Requiere anotar personas por mesa y quién la atendió.</p></div>
+  </div>
+
+  <details>
+    <summary>Cómo se calcularon los números</summary>
+    <dl>
+      <dt>Fuente</dt><dd>Archivo «CUADRES HASTA NOVIEMBRE 2026», una hoja por día, desde el 1 de enero de 2026 hasta el último día cargado. Los totales del año y por mes van hasta el 30 de noviembre (último mes completo); la última semana, las divisas y los filtros de fechas llegan hasta el último día del archivo.</dd>
+      <dt>Cobros</dt><dd>Se suman las comandas de cada hoja (columnas EFECTIVO a DELIVERY), no los totales de la fila 2, para no arrastrar fórmulas rotas. PDV y pago móvil se pasan a USD con la tasa del día (K2).</dd>
+      <dt>Venta a tasa BCV</dt><dd>Cobros totales menos propinas (TOTAL PROPINA de la hoja) y delivery.</dd>
+      <dt>Venta real</dt><dd>Efectivo USD + Zelle + Binance + (PDV + pago móvil − propinas − delivery) × factor. Factor 0,75 hasta el 30 de junio, 0,80 del 1 al 15 de julio y 0,85 desde el 16 de julio, igual que la celda S3 de las hojas.</dd>
+      <dt>Pedidos</dt><dd>Comandas con algún cobro en el día; coincide con MESAS ATENDIDAS (R23). Incluye delivery y apps.</dd>
+      <dt>Canal</dt><dd>Según el texto de la columna A.</dd>
+    </dl>
+  </details>
+</div>
+
+

@@ -1,0 +1,166 @@
+<style>
+.rn { font-family: var(--font-anthropic-sans); color: var(--color-fg); max-width: 1120px; }
+.rn h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(26px, 3.4vw, 34px); letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 var(--cds-gap-sm); text-wrap: balance; }
+.rn h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-xl) 0 var(--cds-gap-xs); text-wrap: balance; }
+.rn .rn-lead { font-size: 16px; line-height: 1.55; max-width: 70ch; margin: 0 0 var(--cds-gap-lg); text-wrap: pretty; }
+.rn .rn-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); max-width: 72ch; margin: 0 0 var(--cds-gap-md); line-height: 1.5; text-wrap: pretty; }
+.rn .rn-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--cds-gap-sm); }
+.rn .rn-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); min-width: 0; }
+.rn .rn-tile .rn-k { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.rn .rn-tile .rn-v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 28px; line-height: 1.2; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+.rn .rn-tile .rn-n { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.4; }
+.rn .rn-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.rn .rn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: var(--cds-gap-md); }
+.rn table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
+.rn th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); }
+.rn td { padding: 7px 8px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.rn tr:last-child td { border-bottom: 0; }
+.rn .num { text-align: right; white-space: nowrap; }
+.rn tr.rn-total td { font-weight: var(--cds-font-weight-medium); }
+.rn tr.rn-sub td:first-child { padding-left: 22px; color: var(--color-fg-muted); }
+.rn .rn-tw { overflow-x: auto; }
+.rn .rn-chart { position: relative; min-height: 260px; }
+.rn .rn-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: 6px; padding: 6px 9px; font-size: var(--cds-font-size-caption); line-height: 1.45; white-space: nowrap; z-index: 2; }
+.rn .rn-chart text { fill: var(--cds-text-secondary); font-size: 11px; }
+.rn .rn-good { color: var(--color-ok); }
+.rn .rn-bad { color: var(--color-bad); }
+.rn .rn-warn { color: var(--color-warn); }
+.rn ul.rn-list { margin: 0; padding-left: 1.1em; line-height: 1.55; max-width: 76ch; }
+.rn ul.rn-list li { margin: 0 0 var(--cds-gap-sm); }
+.rn details { margin-top: var(--cds-gap-xl); border-top: 1px solid var(--color-border-line); padding-top: var(--cds-gap-md); }
+.rn details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.rn #glosario { margin-top: var(--cds-gap-lg); }
+.rn dl.rn-gl { display: grid; grid-template-columns: minmax(9rem, max-content) 1fr; gap: 6px 16px; margin: var(--cds-gap-md) 0 0; max-width: 90ch; line-height: 1.5; }
+.rn dl.rn-gl dt { font-weight: var(--cds-font-weight-medium); }
+.rn dl.rn-gl dd { margin: 0; color: var(--color-fg-muted); }
+@media (max-width: 560px) { .rn dl.rn-gl { grid-template-columns: 1fr; gap: 2px; } .rn dl.rn-gl dd { margin-bottom: 8px; } }
+.rn details p, .rn details li { color: var(--color-fg-muted); line-height: 1.55; max-width: 76ch; }
+@media (prefers-reduced-motion: no-preference) {
+  .rn .rn-bar { transition: opacity var(--cds-dur-slow) var(--cds-ease-out); }
+}
+</style>
+
+<div class="rn" lang="es" data-read>
+  <h1 id="titulo">Cuate — rentabilidad de noviembre 2026</h1>
+  <p class="rn-lead" id="resumen">Noviembre cerró con <b data-draw="nv_venta" data-source="kpi" data-field="venta" data-row="0">—</b> de venta real y un resultado operativo de <b data-draw="nv_resultado" data-source="kpi" data-field="resultado" data-row="0">—</b>, el <b data-draw="nv_margen" data-source="kpi" data-field="margen" data-row="0">—</b> de la venta. Después de pagar también equipos, el abono a Confiaca y el préstamo a Ángel, quedaron <b data-draw="nv_neto" data-source="kpi" data-field="neto" data-row="0">—</b>. Todavía faltan comisiones de las apps y del banco, impuestos y retiros de los dueños.</p>
+
+  <div class="rn-tiles" id="indicadores">
+    <div class="rn-tile"><div class="rn-k">Venta real · noviembre</div><div class="rn-v" data-draw="nv_t_venta" data-source="kpi" data-field="venta" data-row="0">—</div><div class="rn-n"><span data-draw="nv_t_cambio" data-source="kpi" data-field="cambio_venta" data-row="0">—</span> vs octubre</div></div>
+    <div class="rn-tile"><div class="rn-k">Resultado operativo · noviembre</div><div class="rn-v" data-draw="nv_t_res" data-source="kpi" data-field="resultado" data-row="0">—</div><div class="rn-n"><span data-draw="nv_t_margen" data-source="kpi" data-field="margen" data-row="0">—</span> de la venta</div></div>
+    <div class="rn-tile"><div class="rn-k">Quedó después de todos los pagos</div><div class="rn-v" data-draw="nv_t_neto" data-source="kpi" data-field="neto" data-row="0">—</div><div class="rn-n"><span data-draw="nv_t_netopct" data-source="kpi" data-field="neto_pct" data-row="0">—</span> de la venta · incluye equipos, abonos y préstamo</div></div>
+    <div class="rn-tile"><div class="rn-k">Costo de ventas</div><div class="rn-v" data-draw="nv_t_cogs" data-source="kpi" data-field="cogs_pct" data-row="0">—</div><div class="rn-n">ingredientes, bebidas y empaques ÷ venta</div></div>
+    <div class="rn-tile"><div class="rn-k">Costo primo</div><div class="rn-v" data-draw="nv_t_prime" data-source="kpi" data-field="prime_pct" data-row="0">—</div><div class="rn-n">costo de ventas + nómina ÷ venta</div></div>
+    <div class="rn-tile"><div class="rn-k">Punto de equilibrio</div><div class="rn-v" data-draw="nv_t_eq" data-source="kpi" data-field="equilibrio" data-row="0">—</div><div class="rn-n">al mes · <span data-draw="nv_t_eqdia" data-source="kpi" data-field="equilibrio_dia" data-row="0">—</span> por día</div></div>
+    <div class="rn-tile"><div class="rn-k">Deudas pendientes</div><div class="rn-v" data-draw="nv_t_deuda" data-source="kpi" data-field="deudas" data-row="0">—</div><div class="rn-n"><span data-draw="nv_t_deudameses" data-source="kpi" data-field="deuda_meses" data-row="0">—</span> meses de resultado operativo</div></div>
+  </div>
+
+  <details id="glosario" open>
+    <summary>Qué significa cada término</summary>
+    <dl class="rn-gl">
+      <dt>Venta real</dt><dd>Lo que se vendió llevado a dólares, descontando lo que se pierde por la brecha cambiaria.</dd>
+      <dt>Tasa BCV</dt><dd>El tipo de cambio oficial del Banco Central de Venezuela, usado para pasar bolívares a dólares.</dd>
+      <dt>Brecha cambiaria (factor 0,85)</dt><dd>Diferencia entre el dólar BCV y el dólar que realmente se consigue. Por cada dólar BCV cobrado en bolívares se recuperan unos 0,85.</dd>
+      <dt>Costo de ventas</dt><dd>Lo que cuesta lo que se vende: ingredientes, bebidas y empaques.</dd>
+      <dt>Margen bruto</dt><dd>Lo que queda de la venta después de pagar el costo de ventas.</dd>
+      <dt>Nómina</dt><dd>Sueldos y beneficios del personal: pagos semanales, cenas del personal, uniformes.</dd>
+      <dt>Gastos operativos</dt><dd>Todo lo que cuesta mantener el restaurante abierto: nómina, alquiler, servicios, mantenimiento, transporte, contabilidad, limpieza y publicidad.</dd>
+      <dt>Resultado operativo</dt><dd>Lo que queda de la venta después de pagar el costo de ventas y los gastos operativos. Todavía no resta impuestos, comisiones de apps y bancos, deudas viejas, equipos ni lo que retira el dueño.</dd>
+      <dt>Quedó después de todos los pagos</dt><dd>El resultado operativo menos los pagos que no son gasto del mes: equipos, abonos a deudas y préstamos. Es lo más cercano a lo que sobró en caja.</dd>
+      <dt>Margen (o margen operativo)</dt><dd>El resultado operativo como porcentaje de la venta: de cada 100 dólares vendidos, cuántos quedan.</dd>
+      <dt>Costo primo</dt><dd>Costo de ventas más nómina, como porcentaje de la venta. Son los dos costos más grandes y más controlables; en restaurantes lo sano es estar por debajo de 60–65%.</dd>
+      <dt>Punto de equilibrio</dt><dd>La venta mínima para no perder ni ganar: con menos se pierde dinero, con más se gana.</dd>
+      <dt>Ticket</dt><dd>Lo que gasta en promedio cada pedido: venta real ÷ número de pedidos.</dd>
+    </dl>
+  </details>
+
+  <h2 id="estado">Estado de resultados de noviembre</h2>
+  <p class="rn-sub">Gastos convertidos a dólares con la tasa BCV y el factor de brecha de 0,85 del archivo de gastos, para compararlos con la venta real, que también descuenta la brecha. Incluye la nómina del 7 de noviembre, supuesta igual a la del 14. Al final se restan también los equipos, el abono a Confiaca y el préstamo a Ángel, para ver lo que quedó después de todos los pagos.</p>
+  <div class="rn-card rn-tw">
+    <table data-source="pyg" data-row-key="rubro" id="tabla-pyg">
+      <thead><tr><th data-field="rubro">Rubro</th><th class="num" data-field="monto">Dólares</th><th class="num" data-field="pct">% de la venta</th></tr></thead>
+      <tbody data-draw="nv_pyg"></tbody>
+    </table>
+  </div>
+
+  <div class="rn-grid" style="margin-top: var(--cds-gap-md)">
+    <div class="rn-card" id="costos">
+      <h2 style="margin-top:0">En qué se fue el dinero</h2>
+      <p class="rn-sub">Gasto operativo de noviembre por categoría, en dólares.</p>
+      <div class="rn-chart" data-draw="nv_costos" data-source="costos_cat"></div>
+    </div>
+    <div class="rn-card" id="escenarios">
+      <h2 style="margin-top:0">Qué tan firme es el margen</h2>
+      <p class="rn-sub">El mismo mes medido de dos formas. Todavía no incluye las comisiones de las apps ni las bancarias.</p>
+      <div class="rn-tw">
+        <table data-source="escenarios" data-row-key="escenario">
+          <thead><tr><th data-field="escenario">Escenario</th><th class="num" data-field="resultado">Resultado</th><th class="num" data-field="margen">Margen</th></tr></thead>
+          <tbody data-draw="nv_escenarios"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="ventas">Venta real por mes, 2026</h2>
+  <p class="rn-sub">Pasa el cursor o toca una barra para ver pedidos y ticket.</p>
+  <div class="rn-card"><div class="rn-chart" data-draw="nv_ventas" data-source="mensual"></div></div>
+
+  <div class="rn-grid" style="margin-top: var(--cds-gap-md)">
+    <div class="rn-card" id="canales">
+      <h2 style="margin-top:0">Canales en noviembre</h2>
+      <div class="rn-tw">
+        <table data-source="canales_nov" data-row-key="canal">
+          <thead><tr><th data-field="canal">Canal</th><th class="num" data-field="pedidos">Pedidos</th><th class="num" data-field="venta_real">Venta real</th><th class="num" data-field="ticket_real">Ticket</th><th class="num" data-field="pct">% venta</th></tr></thead>
+          <tbody data-draw="nv_canales"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="rn-card" id="deudas">
+      <h2 style="margin-top:0">Deudas pendientes</h2>
+      <div class="rn-tw">
+        <table data-source="deudas" data-row-key="acreedor">
+          <thead><tr><th data-field="acreedor">Acreedor</th><th class="num" data-field="saldo_usd">Saldo</th><th data-field="nota">Nota</th></tr></thead>
+          <tbody data-draw="nv_deudas"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="rn-card" id="fuera" style="margin-top: var(--cds-gap-md)">
+    <h2 style="margin-top:0">Salidas de caja que no son gasto del mes</h2>
+    <div class="rn-tw">
+      <table data-source="fuera" data-row-key="concepto">
+        <thead><tr><th data-field="concepto">Concepto</th><th data-field="tipo">Tipo</th><th class="num" data-field="monto">Dólares</th></tr></thead>
+        <tbody data-draw="nv_fuera"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2 id="hallazgos">Lo que dicen los números</h2>
+  <ul class="rn-list">
+    <li><b>El negocio gana dinero en la operación.</b> Con un costo primo de <span data-draw="nv_h_prime" data-source="kpi" data-field="prime_pct" data-row="0">—</span>, queda margen para alquiler y gastos fijos. Lo habitual en restaurantes es mantenerlo por debajo de 60–65%.</li>
+    <li><b>El costo de ventas es el número a vigilar.</b> Ingredientes, bebidas y empaques fueron <span data-draw="nv_h_cogs" data-source="kpi" data-field="cogs_pct" data-row="0">—</span> de la venta. Solo los ingredientes (incluidas compras mixtas) fueron <span data-draw="nv_h_food" data-source="kpi" data-field="food_pct" data-row="0">—</span>, en el borde alto del rango típico de 28–35%. Costear los platos principales diría cuáles empujan este número.</li>
+    <li><b>La venta subió, pero los pedidos siguen bajos.</b> Noviembre tuvo <span data-draw="nv_h_ped" data-source="kpi" data-field="pedidos" data-row="0">—</span> pedidos y un ticket de <span data-draw="nv_h_ticket" data-source="kpi" data-field="ticket" data-row="0">—</span>, el más alto del año. Frente a noviembre de 2025 hay <span data-draw="nv_h_yoy" data-source="kpi" data-field="pedidos_yoy" data-row="0">—</span> pedidos.</li>
+    <li><b>Hay mucho espacio sobre el punto de equilibrio.</b> Hace falta vender unos <span data-draw="nv_h_eqdia" data-source="kpi" data-field="equilibrio_dia" data-row="0">—</span> por día para cubrir costos; noviembre promedió <span data-draw="nv_h_dia" data-source="kpi" data-field="venta_dia" data-row="0">—</span>.</li>
+    <li><b>Las deudas se pueden pagar con la operación.</b> Suman <span data-draw="nv_h_deuda" data-source="kpi" data-field="deudas" data-row="0">—</span>, menos de un mes de resultado operativo. SENIAT y SIGAT son la mayor parte y podrían tener descuento; el saldo de Disprocar está respaldado en parte por pollo que todavía está guardado.</li>
+    <li><b>Pendiente por agregar:</b> comisiones de Yummy y PedidosYa; comisiones del banco por recibir pagos y por hacer transferencias; mantenimiento del punto de venta. También faltan los impuestos del mes y lo que retira el dueño. Con esto el resultado operativo va a bajar.</li>
+  </ul>
+
+  <details id="notas">
+    <summary>Cómo se calcularon</summary>
+    <ul>
+      <li>Venta real: cuadres diarios de noviembre, con la venta en bolívares llevada a dólares y descontada la brecha cambiaria del día.</li>
+      <li>Gastos: archivo de gastos de noviembre, columna en dólares ajustados (tasa BCV × factor 0,85). Los pagos hechos en dólares se toman completos.</li>
+      <li>Costo de ventas: materia prima e ingredientes, compras mixtas, bebidas y empaques. Otros gastos operativos: servicios, contabilidad, publicidad, mantenimiento, transporte y delivery, limpieza y otros.</li>
+      <li>Punto de equilibrio: gastos fijos (nómina, alquiler y otros gastos operativos) ÷ (1 − costo de ventas ÷ venta).</li>
+      <li>Nómina: el archivo no trae la nómina de la semana del 7 de noviembre; se suma una igual en dólares a la del 14, como indicó Juan.</li>
+      <li>Alquiler: se toman completos los tres pagos del archivo, como indicó Juan.</li>
+      <li>SENIAT y SIGAT son montos aproximados indicados por Juan, no del archivo de deudas.</li>
+      <li>El 17 de noviembre se vendió muy poco (4 pedidos) porque se estaba haciendo mantenimiento a los aires.</li>
+      <li>El saldo de Confiaca (276 dólares) está por confirmar.</li>
+      <li>La suma por canal da un poco más que la venta del mes (unos 24 dólares) por cómo se asignan algunas comandas; los porcentajes por canal usan esa suma.</li>
+    </ul>
+  </details>
+</div>
+
+
+
