@@ -16,12 +16,12 @@ pw = os.environ['CUATE_PW']
 FILES = {'diario': 'diario_2026.csv', 'mensual': 'mensual_2026.csv', 'semana': 'dia_semana_2026.csv',
          'canales_mes': 'canales_mes_2026.csv', 'canales': 'canales_total_2026.csv', 'historico': 'pedidos_historico.csv',
          'alertas': 'alertas_zelle.csv', 'canales_dia': 'canales_dia_2026.csv', 'divisas': 'divisas_dia_2026.csv',
-         'gastos': 'gastos_mes.csv', 'ajustes': 'ajustes_mes.csv', 'deudas': 'deudas_mes.csv'}
+         'gastos': 'gastos_mes.csv', 'ajustes': 'ajustes_mes.csv', 'deudas': 'deudas_mes.csv', 'tipico': 'tipico_mes.csv'}
 datasets, columns = {}, {}
 for k, f in FILES.items():
     with open(os.path.join(out_dir, f), newline='', encoding='utf-8') as fh:
         r = csv.DictReader(fh)
-        datasets[k] = [{c: (v if v != '' else None) if k in ('gastos', 'ajustes', 'deudas') else v for c, v in row.items()} for row in r]
+        datasets[k] = [{c: (v if v != '' else None) if k in ('gastos', 'ajustes', 'deudas', 'tipico') else v for c, v in row.items()} for row in r]
         columns[k] = r.fieldnames
 ult = max(r['fecha'] for r in datasets['diario'])
 MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
@@ -57,7 +57,7 @@ html = re.sub(r'<script>.*?</script>\n?', '', n, flags=re.S)
 html = re.sub(r'data-draw="([a-z_]+)"', r'data-draw="nv_\1"', html)
 js = '\n;\n'.join(scripts)
 js = re.sub(r"\b(txt|dash\.draw|tbody)\('([a-z_]+)'", r"\1('nv_\2'", js)
-js = re.sub(r"'(pyg|costos_cat|fuera|canales_nov|escenarios|kpi)'", r"'nv_\1'", js)
+js = re.sub(r"'(pyg|costos_cat|fuera|canales_nov|escenarios|kpi|tipico_calc)'", r"'nv_\1'", js)
 js = js.replace("inputs: ['canales'],\n  fn: (canales) =>", "inputs: ['canales_mes'],\n  fn: (canales) =>")
 open(os.path.join(site, 'mes.html'), 'w', encoding='utf-8').write(html)
 open(os.path.join(site, 'mes.js'), 'w', encoding='utf-8').write(js)

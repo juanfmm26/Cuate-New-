@@ -39,6 +39,7 @@ for n in wb.sheetnames:
         if isinstance(c.value,(int,float)) and c.value>0:
             f=c.fill; rgb=f.fgColor.rgb if f.fill_type=='solid' and f.fgColor.type=='rgb' else None
             o['binance' if rgb=='FF00B050' else 'paypal' if rgb=='FF0070C0' else 'otros']+=c.value
+    if dd>='2026-11-01': o['binance']+=o['otros']; o['otros']=0.0  # Juan: desde noviembre, OTROS sin color = Binance
     sp[dd]=o
 dv=d[['fecha','efectivo_usd','zelle','binance','pdv_usd','pago_movil_usd']].copy()
 dv['binance_verde']=dv.fecha.map(lambda f:sp[f]['binance']); dv['paypal']=dv.fecha.map(lambda f:sp[f]['paypal']); dv['otros_sin_identificar']=dv.fecha.map(lambda f:sp[f]['otros'])

@@ -4,7 +4,6 @@
   const COGS = ['Materia prima e ingredientes', 'Bebidas', 'Empaques y desechables', 'Compras mixtas'];
   window.rnBucket = (r) => {
     if (r.tipo_movimiento !== 'Gasto pagado') return 'Préstamo';
-    if ((r.concepto || '').includes('Abono Confiaca')) return 'Pago de deuda';
     if (r.categoria === 'Equipos y mobiliario') return 'Inversión';
     if (COGS.includes(r.categoria)) return 'Costo de ventas';
     if (r.categoria === 'Nómina y beneficios') return 'Nómina';
@@ -38,8 +37,8 @@ dash.calc('nv_pyg', {
     const alq = window.rnSum(gastos, ajustes, 'Alquiler', 'usd_ajustado');
     const otr = sum('Otros gastos operativos');
     const res = venta - cogs - nom - alq - otr;
+    const imp = window.rnSum(gastos, ajustes, 'Impuestos', 'usd_ajustado');
     const eqp = window.rnSum(gastos, [], 'Inversión', 'usd_ajustado');
-    const abono = window.rnSum(gastos, [], 'Pago de deuda', 'usd_ajustado');
     const prest = window.rnSum(gastos, [], 'Préstamo', 'usd_ajustado');
     const row = (rubro, monto, tipo) => ({ rubro, monto: Math.round(monto * 100) / 100, pct: Math.round((monto / venta) * 1000) / 10, tipo });
     return [
@@ -53,10 +52,10 @@ dash.calc('nv_pyg', {
       row('Alquiler', alq, 'linea'),
       row('Otros gastos operativos', otr, 'linea'),
       row('Resultado operativo', res, 'total'),
+      row('Impuestos SIGAT y SENIAT (aprox.)', imp, 'linea'),
       row('Equipos (sillas, panel LED)', eqp, 'linea'),
-      row('Abono a deudas (Confiaca)', abono, 'linea'),
       row('Préstamo a Ángel', prest, 'linea'),
-      row('Quedó después de todos los pagos', res - eqp - abono - prest, 'total'),
+      row('Quedó después de todos los pagos', res - imp - eqp - prest, 'total'),
     ];
   },
 });
@@ -122,6 +121,30 @@ dash.calc('nv_escenarios', {
   },
 });
 
+dash.calc('nv_tipico_calc', {
+  title: 'Gasto de un mes normal',
+  description: 'Gastos fijos de un mes normal con los montos indicados por Juan y el resto como en noviembre, más el costo de ventas con la venta de noviembre.',
+  inputs: ['tipico', 'gastos', 'mensual'],
+  fn: (tipico, gastos, mensual) => {
+    const n = (v) => (v === null || v === undefined || v === '' ? 0 : +v);
+    const nov = mensual.find((m) => m.mes === '2026-11');
+    if (!nov) return [];
+    const venta = n(nov.venta_real);
+    const cogs = gastos.filter((r) => window.rnBucket(r) === 'Costo de ventas').reduce((s, r) => s + n(r.usd_ajustado), 0);
+    const pc = cogs / venta;
+    const fijos = tipico.reduce((s, r) => s + n(r.usd_ajustado), 0);
+    const r2 = (x) => Math.round(x * 100) / 100;
+    const pct = (x) => (Math.round(x * 1000) / 10).toString().replace('.', ',') + '%';
+    const eq = fijos / (1 - pc);
+    const rows = tipico.map((r) => ({ concepto: r.concepto, monto: r2(n(r.usd_ajustado)), nota: r.nota, tipo: 'linea' }));
+    rows.push({ concepto: 'Total gastos fijos del mes', monto: r2(fijos), nota: 'No cambia con lo que se vende', tipo: 'total' });
+    rows.push({ concepto: 'Costo de ventas (con la venta de noviembre)', monto: r2(cogs), nota: pct(pc) + ' de la venta: sube o baja con lo que se vende', tipo: 'linea' });
+    rows.push({ concepto: 'Gasto total del mes', monto: r2(fijos + cogs), nota: 'Gastos fijos + costo de ventas', tipo: 'total' });
+    rows.push({ concepto: 'Venta mínima para cubrir todo', monto: r2(eq), nota: 'Unos ' + Math.round(eq / 30) + ' dólares por día', tipo: 'total' });
+    return rows;
+  },
+});
+
 dash.calc('nv_kpi', {
   title: 'Indicadores de noviembre',
   description: 'Venta, resultado, márgenes, punto de equilibrio y deudas de noviembre, y pedidos frente a noviembre de 2025.',
@@ -136,11 +159,12 @@ dash.calc('nv_kpi', {
     const cogs = by('Costo de ventas');
     const food = by('Costo de ventas', ['Materia prima e ingredientes', 'Compras mixtas']);
     const nom = window.rnSum(gastos, ajustes, 'Nómina', 'usd_ajustado'), alq = window.rnSum(gastos, ajustes, 'Alquiler', 'usd_ajustado'), otr = by('Otros gastos operativos');
+    const imp = window.rnSum(gastos, ajustes, 'Impuestos', 'usd_ajustado');
     const fijos = nom + alq + otr;
     const res = venta - cogs - fijos;
-    const fuera = ['Inversión', 'Pago de deuda', 'Préstamo'].reduce((s, b) => s + window.rnSum(gastos, [], b, 'usd_ajustado'), 0);
-    const neto = res - fuera;
-    const eq = fijos / (1 - cogs / venta);
+    const fuera = ['Inversión', 'Préstamo'].reduce((s, b) => s + window.rnSum(gastos, [], b, 'usd_ajustado'), 0);
+    const neto = res - imp - fuera;
+    const eq = (fijos + imp) / (1 - cogs / venta);
     const deuda = deudas.reduce((s, r) => s + n(r.saldo_usd), 0);
     const nov25 = historico.find((h) => h.mes === '2025-11');
     const r2 = (x) => Math.round(x * 100) / 100, p1 = (x) => Math.round(x * 1000) / 10;
@@ -228,6 +252,7 @@ dash.calc('nv_kpi', {
   tbody('nv_escenarios', 'nv_escenarios', 'escenario', [[(r) => r.escenario], [(r) => usd(r.resultado), 'num'], [(r) => pct(r.margen), 'num']]);
   tbody('nv_canales', 'nv_canales_nov', 'canal', [[(r) => r.canal], [(r) => loc.format(',d')(r.pedidos), 'num'], [(r) => usd(r.venta_real), 'num'], [(r) => usd2(r.ticket_real), 'num'], [(r) => pct(r.pct), 'num']]);
   tbody('nv_deudas', 'deudas', 'acreedor', [[(r) => r.acreedor + ' · ' + r.concepto], [(r) => usd(+r.saldo_usd), 'num'], [(r) => r.nota]]);
+  tbody('nv_tipico', 'nv_tipico_calc', 'concepto', [[(r) => r.concepto], [(r) => usd(r.monto), 'num'], [(r) => r.nota]], (r) => (r.tipo === 'total' ? 'rn-total' : ''));
   tbody('nv_fuera', 'nv_fuera', 'concepto', [[(r) => r.concepto], [(r) => r.tipo], [(r) => usd(r.monto), 'num']]);
 })();
 
